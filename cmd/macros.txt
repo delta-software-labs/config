@@ -1,0 +1,186 @@
+################################################################################
+#                                                                              #
+#                               INFORMATION                                    #
+#                                                                              #
+################################################################################
+
+# DosKey macro file.
+
+# The macros do not work in a batch file.
+# The macros do not work in PowerShell.
+
+# Type "doskey.exe /macros" and press Enter to show all macros.
+
+################################################################################
+#                                                                              #
+#                               INSTALLATION                                   #
+#                                                                              #
+################################################################################
+
+# cd %SystemRoot%
+# curl.exe --remote-name --silent https://raw.githubusercontent.com/delta-software-labs/config/refs/heads/main/cmd/profile.bat
+# curl.exe --remote-name --silent https://raw.githubusercontent.com/delta-software-labs/config/refs/heads/main/cmd/macros.txt
+# reg.exe query "HKLM\Software\Microsoft\Command Processor" /v "AutoRun"
+# reg.exe add   "HKLM\Software\Microsoft\Command Processor" /v "AutoRun" /t REG_SZ /d "if exist %SystemRoot%\profile.bat %SystemRoot%\profile.bat"
+# reg.exe query "HKLM\Software\Microsoft\Command Processor" /v "AutoRun"
+
+################################################################################
+#                                                                              #
+#                               GIT                                            #
+#                                                                              #
+################################################################################
+
+git-diff      = git.exe difftool -x "/usr/bin/diff" -y
+git-diff-c    = git.exe difftool -x "/usr/bin/diff --color" -y
+git-diff-i    = git.exe difftool -x "/usr/bin/diff -i" -y
+git-diff-iw   = git.exe difftool -x "/usr/bin/diff -iw" -y
+git-diff-w    = git.exe difftool -x "/usr/bin/diff -w" -y
+git-incoming  = git.exe fetch && git log ..origin
+git-log       = git.exe log --pretty=format:"%C(yellow)Commit %h%Creset%nAuthor: %an <%ae>%nDate: %ai%nMessage: %s%n"
+git-log-graph = git.exe log --all --decorate --graph
+git-outgoing  = git.exe fetch && git log origin..
+git-status    = git.exe status -s
+
+################################################################################
+#                                                                              #
+#                               CONTROL PANEL                                  #
+#                                                                              #
+################################################################################
+
+# See https://docs.microsoft.com/en-us/windows/win32/shell/controlpanel-canonical-names#bitlocker-drive-encryption
+# See https://docs.microsoft.com/en-us/windows/win32/shell/executing-control-panel-items
+# See https://support.microsoft.com/th-th/help/192806/how-to-run-control-panel-tools-by-typing-a-command
+# See https://www.lifewire.com/command-line-commands-for-control-panel-applets-2626060
+# See https://www.sysnative.com/forums/threads/shells-shortcuts-and-clsid-listing-windows-10-8-1-8-7.12157
+# See https://www.tenforums.com/tutorials/86339-list-commands-open-control-panel-items-windows-10-a.html
+# See https://www.top-password.com/blog/hide-specific-control-panel-items-in-windows
+
+# Opening BitLocker Drive Encryption only works when having administrative privileges.
+
+Open-AdministrativeTools                  = control.exe admintools
+Open-AuthorizationManager                 = azman.msc
+Open-BitLockerDriveEncryption             = control.exe /name Microsoft.BitLockerDriveEncryption
+Open-BluetoothDevices                     = bthprops.cpl
+Open-CertificationManager-CurrentUser     = certmgr.msc
+Open-CertificationManager-LocalComputer   = certlm.msc
+Open-ComponentServices                    = comexp.msc
+Open-ComputerManagement                   = compmgmt.msc
+Open-ControlPanel                         = control.exe
+Open-CredentialManager                    = control.exe /name Microsoft.CredentialManager
+Open-DateAndTime                          = timedate.cpl
+Open-DeviceManager                        = devmgmt.msc
+Open-DevicesAndPrinters                   = control.exe printers
+Open-DevModeRunAsUserConfig               = DevModeRunAsUserConfig.msc
+Open-DiskCleanup                          = cleanmgr.exe
+Open-DiskManagement                       = diskmgmt.msc
+Open-DisplaySettings                      = desk.cpl
+Open-EventViewer                          = eventvwr.msc
+Open-GameControllers                      = joy.cpl
+Open-InfraredProperties                   = irprops.cpl
+Open-InternetProperties                   = inetcpl.cpl
+Open-LocalGroupPolicyEditor               = gpedit.msc
+Open-LocalSecurityPolicy                  = secpol.msc
+Open-LocalUsersAndGroups                  = lusrmgr.msc
+Open-LocationInformation                  = telephon.cpl
+Open-MouseProperties                      = main.cpl
+Open-NetworkConnections                   = ncpa.cpl
+Open-PerformanceMonitor                   = perfmon.msc
+Open-PowerOptions                         = powercfg.cpl
+Open-ProgramsAndFeatures                  = appwiz.cpl
+Open-RegionSettings                       = intl.cpl
+Open-ResultantSetOfPolicy                 = rsop.msc
+Open-SecurityAndMaintenance               = wscui.cpl
+Open-Services                             = services.msc
+Open-SharedFolders                        = fsmgmt.msc
+Open-Sound                                = mmsys.cpl
+Open-SystemProperties                     = sysdm.cpl
+Open-SystemProperties-Advanced            = SystemPropertiesAdvanced.exe
+Open-SystemProperties-ComputerName        = SystemPropertiesComputerName.exe
+Open-SystemProperties-Hardware            = SystemPropertiesHardware.exe
+Open-SystemProperties-Remote              = SystemPropertiesRemote.exe
+Open-SystemProperties-SystemProtection    = SystemPropertiesProtection.exe
+Open-SystemRestore                        = rstrui.exe
+Open-TaskScheduler                        = taskschd.msc
+Open-TpmManagement                        = tpm.msc
+Open-WindowsFirewall                      = Firewall.cpl
+Open-WindowsFirewall-Advanced             = WF.msc
+Open-WmiManagement                        = WmiMgmt.msc
+
+# Opens PC settings, but without administrative privileges !!!
+# See https://superuser.com/questions/978686/how-to-run-windows-10-settings-app-as-administrator
+# See https://social.technet.microsoft.com/Forums/en-US/57904c36-7422-47b9-bbf0-ee46f6462919/run-settings-as-administrator?forum=WinPreview2014General
+Open-Settings                             = start ms-settings:
+Open-Settings-PrivacySecurity-Microphone  = start ms-settings:privacy-microphone
+
+################################################################################
+#                                                                              #
+#                               LINUX                                          #
+#                                                                              #
+################################################################################
+
+# Todo: The "cd = cd /d $*" macro fails when "/d" option is used.
+# Todo: The "chdir = chdir /d $*" macro fails when "/d" option is used.
+
+cat       = type $*
+cdd       = cd /d $*
+cp        = copy $*
+home      = cd /d %UserProfile%
+lscpu     = powershell.exe -Command "Get-CimInstance Win32_PnPEntity | Where-Object { $_.DeviceID -match 'CPU' } | Select-Object Name, DeviceID"
+lspci     = powershell.exe -Command "Get-CimInstance Win32_PnPEntity | Where-Object { $_.DeviceID -match 'PCI' } | Select-Object Name, DeviceID"
+lsusb     = powershell.exe -Command "Get-CimInstance Win32_PnPEntity | Where-Object { $_.DeviceID -match 'USB' } | Select-Object Name, DeviceID"
+md5sum    = certutil.exe -hashfile $* MD5    | findstr.exe /iv "certutil"
+mv        = move $*
+pwd       = echo %cd%
+rm        = del $*
+sha1sum   = certutil.exe -hashfile $*        | findstr.exe /iv "certutil"
+sha256sum = certutil.exe -hashfile $* SHA256 | findstr.exe /iv "certutil"
+sha512sum = certutil.exe -hashfile $* SHA512 | findstr.exe /iv "certutil"
+which     = where $*
+
+#ls       = wsl.exe ls --color $*
+#ll       = wsl.exe ls -l --color $*
+
+################################################################################
+#                                                                              #
+#                               POWERSHELL                                     #
+#                                                                              #
+################################################################################
+
+Disable-InternetExplorer = powershell.exe -Command "Disable-WindowsOptionalFeature -NoRestart -Online -FeatureName Internet-Explorer-Optional-amd64"
+Get-DriveLetter          = powershell.exe -Command "(Get-Volume -ErrorAction SilentlyContinue -FileSystemLabel $*).DriveLetter"
+Show-Desktop             = powershell.exe -Command "& { (New-Object -ComObject Shell.Application).MinimizeAll() }"
+Show-Windows             = powershell.exe -Command "& { (New-Object -ComObject Shell.Application).UndoMinimizeAll() }"
+Toggle-Desktop           = powershell.exe -Command "& { (New-Object -ComObject Shell.Application).ToggleDesktop() }"
+
+################################################################################
+#                                                                              #
+#                               WINDOWS                                        #
+#                                                                              #
+################################################################################
+
+Disable-LockScreen       = reg.exe add HKCU\Software\Microsoft\Windows\CurrentVersion\Policies\System /v DisableLockWorkstation /t REG_DWORD /d 1 /f > nul
+Disable-WindowsFirewall  = netsh.exe advfirewall set allprofiles state off
+Enable-LockScreen        = reg.exe add HKCU\Software\Microsoft\Windows\CurrentVersion\Policies\System /v DisableLockWorkstation /t REG_DWORD /d 0 /f > nul
+Enable-WindowsFirewall   = netsh.exe advfirewall set allprofiles state on
+Get-AwakeStatus          = powercfg.exe /requests
+Lock-Screen              = rundll32.exe user32.dll,LockWorkStation
+Get-PublicIPAddress      = if exist "%SystemRoot%\System32\curl.exe" (curl.exe ipinfo.io)
+Get-PublicIPAddress2     = if exist "%SystemRoot%\System32\curl.exe" (curl.exe ifconfig.me)
+Refresh-Wallpaper        = rundll32.exe user32.dll,UpdatePerUserSystemParameters
+Refresh-Wallpaper2       = rundll32.exe user32.dll, UpdatePerUserSystemParameters
+Remove-UsbDevice         = rundll32.exe shell32.dll,Control_RunDLL hotplug.dll
+Reset-WindowsFirewall    = netsh.exe advfirewall reset
+Restart-Computer         = shutdown.exe /r /f /t 15
+Restart-Computer2        = shutdown.exe /r /f /t 900 /d p:2:17 /c "Overdue restart"
+RunAs-Administrator      = runas.exe /user:Administrator cmd.exe
+Show-MtuSize             = netsh.exe interface ipv4 show subinterface
+Show-ProfileList         = reg.exe query "HKLM\Software\Microsoft\Windows NT\CurrentVersion\ProfileList" /s | findstr.exe "ProfileImagePath ProfileList\\"
+Scan-Wifi                = netsh.exe wlan show networks mode=bssid
+Scan-WifiFiltered        = netsh.exe wlan show networks mode=bssid | findstr.exe /i /r "ssid | channel | signal"
+Show-Wifi                = netsh.exe wlan show interfaces
+Show-WifiMacAddress      = netsh.exe wlan show interfaces | findstr.exe /ric:" bssid"
+Show-WifiNetworkName     = netsh.exe wlan show interfaces | findstr.exe /ric:" ssid"
+Show-WifiPassword        = netsh.exe wlan show profile key=clear name="
+Shutdown-Computer        = shutdown.exe /s /f /t 15
+Start-ComponentCleanup   = Dism.exe /Online /Cleanup-Image /StartComponentCleanup
+

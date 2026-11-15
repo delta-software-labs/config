@@ -1,3 +1,58 @@
+################################################################################
+#                                                                              #
+#                               INFORMATION                                    #
+#                                                                              #
+################################################################################
+
+# PowerShell Prompt profile for customized prompt.
+
+# There are two PowerShell profile files:
+# - profile.ps1
+# - Microsoft.PowerShell_profile.ps1
+#
+# Directories where the PowerShell profile files can reside.
+#
+# Linux PowerShell 7.x:			/opt/microsoft/powershell/7
+# Linux PowerShell 7.x:			/home/<user>/.config/powershell
+# Linux PowerShell 7.x:			/root/.config/powershell
+#
+# Windows PowerShell 5.1:		C:\Windows\System32\WindowsPowerShell\v1.0
+# Windows PowerShell 5.1:		C:\Users\<User>\Documents\WindowsPowerShell
+#
+# Windows PowerShell 7.x MSI/MSIX:	C:\Users\<User>\Documents\PowerShell
+# Windows PowerShell 7.x MSI 32-bit:	C:\Program Files (x86)\PowerShell\7
+# Windows PowerShell 7.x MSI 64-bit:	C:\Program Files\PowerShell\7
+# Windows PowerShell 7.x MSIX 64-bit:	C:\Program Files\WindowsApps\Microsoft.PowerShell_7.x.x.x_x64__8wekyb3d8bbwe
+
+################################################################################
+#                                                                              #
+#                               INSTALLATION                                   #
+#                                                                              #
+################################################################################
+
+# Linux.
+# mkdir -p /opt/microsoft/powershell/7
+# cd       /opt/microsoft/powershell/7
+# sudo curl --remote-name --silent https://raw.githubusercontent.com/delta-software-labs/config/refs/heads/main/pwsh/profile.ps1
+# sudo cp -a profile.ps1 Microsoft.PowerShell_profile.ps1
+
+# Windows.
+# cd "%Temp%"
+# curl.exe --remote-name --silent https://raw.githubusercontent.com/delta-software-labs/config/refs/heads/main/pwsh/profile.ps1
+# mkdir "%SystemRoot%\System32\WindowsPowerShell\v1.0"
+# mkdir "%UserProfile%\Documents\PowerShell"
+# Use find.exe to force CRLF line endings.
+# type profile.ps1 | find.exe "" /v > "%SystemRoot%\System32\WindowsPowerShell\v1.0\profile.ps1"
+# type profile.ps1 | find.exe "" /v > "%SystemRoot%\System32\WindowsPowerShell\v1.0\Microsoft.PowerShell_profile.ps1"
+# type profile.ps1 | find.exe "" /v > "%UserProfile%\Documents\PowerShell\profile.ps1"
+# type profile.ps1 | find.exe "" /v > "%UserProfile%\Documents\PowerShell\Microsoft.PowerShell_profile.ps1"
+
+################################################################################
+#                                                                              #
+#                               MAIN                                           #
+#                                                                              #
+################################################################################
+
 Set-StrictMode -Version Latest
 
 if ($PSVersionTable["PSEdition"] -ne "Core") {

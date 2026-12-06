@@ -19,12 +19,39 @@
 ::                                                                            ::
 ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
 
+:: Windows Command Prompt with administrative privileges.
 :: cd %SystemRoot%
 :: curl.exe --remote-name --silent https://raw.githubusercontent.com/delta-software-labs/config/main/cmd/profile.bat
 :: curl.exe --remote-name --silent https://raw.githubusercontent.com/delta-software-labs/config/main/cmd/macros.txt
+
+:: System-wide, requires administrative privileges.
 :: reg.exe query "HKLM\Software\Microsoft\Command Processor" /v "AutoRun"
 :: reg.exe add   "HKLM\Software\Microsoft\Command Processor" /v "AutoRun" /t REG_SZ /d "if exist %SystemRoot%\profile.bat %SystemRoot%\profile.bat"
 :: reg.exe query "HKLM\Software\Microsoft\Command Processor" /v "AutoRun"
+
+:: User.
+:: reg.exe query "HKCU\Software\Microsoft\Command Processor" /v "AutoRun"
+:: reg.exe add   "HKCU\Software\Microsoft\Command Processor" /v "AutoRun" /t REG_SZ /d "if exist %SystemRoot%\profile.bat %SystemRoot%\profile.bat"
+:: reg.exe query "HKCU\Software\Microsoft\Command Processor" /v "AutoRun"
+
+::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+::                                                                            ::
+::                              UNINSTALLATION                                ::
+::                                                                            ::
+::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
+
+:: Windows Command Prompt with administrative privileges.
+:: del "%SystemRoot%\profile.bat"
+
+:: System-wide, requires administrative privileges.
+:: reg.exe query  "HKLM\Software\Microsoft\Command Processor" /v "AutoRun"
+:: reg.exe delete "HKLM\Software\Microsoft\Command Processor" /v "AutoRun" /f
+:: reg.exe query  "HKLM\Software\Microsoft\Command Processor" /v "AutoRun"
+
+:: User.
+:: reg.exe query  "HKCU\Software\Microsoft\Command Processor" /v "AutoRun"
+:: reg.exe delete "HKCU\Software\Microsoft\Command Processor" /v "AutoRun" /f
+:: reg.exe query  "HKCU\Software\Microsoft\Command Processor" /v "AutoRun"
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
 ::                                                                            ::
@@ -105,9 +132,10 @@ endlocal
 :: 64-bit Windows: 64-bit process: PROCESSOR_ARCHITECTURE=AMD64, PROCESSOR_ARCHITEW6432=
 
 :: The $E token represents the ASCII escape character (ASCII code 27) when configuring the prompt variable.
+set "Bitness="
 if /i "%PROCESSOR_ARCHITECTURE%" == "x86"   if not defined PROCESSOR_ARCHITEW6432 set "Bitness=$E[1;33m32-bit$S"
 if /i "%PROCESSOR_ARCHITECTURE%" == "x86"   if     defined PROCESSOR_ARCHITEW6432 set "Bitness=$E[1;35m32-bit$S"
-if /i "%PROCESSOR_ARCHITECTURE%" == "AMD64"                                       set "Bitness=$E[1;32m64-bit$S"
+REM if /i "%PROCESSOR_ARCHITECTURE%" == "AMD64"                                       set "Bitness=$E[1;32m64-bit$S"
 
 :: In Windows Terminal the value of the %UserName% environment variable can erroneously
 :: be SYSTEM instead of Administrator when elevating to administrator privileges.
@@ -130,7 +158,7 @@ if not defined Administrator goto :eof
 :: Check for built-in Administrator.
 call :Win.Administrator.Builtin
 :: Set prompt colors to bright white, bright red, bright blue and bright white.
-if defined Builtin set     "Prompt=%Bitness%$E[1;37m$D$S$T$H$H$H$S$E[1;31m%UserName%@%ComputerName%$S$E[1;36m$P$E[1;37m$G$E[1;0m$S"
+if     defined Builtin set "Prompt=%Bitness%$E[1;37m$D$S$T$H$H$H$S$E[1;31m%UserName%@%ComputerName%$S$E[1;36m$P$E[1;37m$G$E[1;0m$S"
 :: Set prompt colors to bright white, bright magenta, bright blue and bright white.
 if not defined Builtin set "Prompt=%Bitness%$E[1;37m$D$S$T$H$H$H$S$E[1;35m%UserName%@%ComputerName%$S$E[1;36m$P$E[1;37m$G$E[1;0m$S"
 

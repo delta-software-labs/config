@@ -19,15 +19,40 @@
 #                                                                              #
 ################################################################################
 
+# Windows Command Prompt with administrative privileges.
 # cd %SystemRoot%
-# curl.exe --remote-name --silent https://raw.githubusercontent.com/delta-software-labs/config/main/cmd/profile.bat
 # curl.exe --remote-name --silent https://raw.githubusercontent.com/delta-software-labs/config/main/cmd/macros.txt
-# reg.exe query "HKCU\Software\Microsoft\Command Processor" /v "AutoRun"
-# reg.exe add   "HKCU\Software\Microsoft\Command Processor" /v "AutoRun" /t REG_SZ /d "if exist %SystemRoot%\profile.bat %SystemRoot%\profile.bat"
-# reg.exe query "HKCU\Software\Microsoft\Command Processor" /v "AutoRun"
+# curl.exe --remote-name --silent https://raw.githubusercontent.com/delta-software-labs/config/main/cmd/profile.bat
+
+# System-wide, requires administrative privileges.
 # reg.exe query "HKLM\Software\Microsoft\Command Processor" /v "AutoRun"
 # reg.exe add   "HKLM\Software\Microsoft\Command Processor" /v "AutoRun" /t REG_SZ /d "if exist %SystemRoot%\profile.bat %SystemRoot%\profile.bat"
 # reg.exe query "HKLM\Software\Microsoft\Command Processor" /v "AutoRun"
+
+# User.
+# reg.exe query "HKCU\Software\Microsoft\Command Processor" /v "AutoRun"
+# reg.exe add   "HKCU\Software\Microsoft\Command Processor" /v "AutoRun" /t REG_SZ /d "if exist %SystemRoot%\profile.bat %SystemRoot%\profile.bat"
+# reg.exe query "HKCU\Software\Microsoft\Command Processor" /v "AutoRun"
+
+################################################################################
+#                                                                              #
+#                               UNINSTALLATION                                 #
+#                                                                              #
+################################################################################
+
+# Windows Command Prompt with administrative privileges.
+# del "%SystemRoot%\macros.txt"
+# del "%SystemRoot%\profile.bat"
+
+# System-wide, requires administrative privileges.
+# reg.exe query  "HKLM\Software\Microsoft\Command Processor" /v "AutoRun"
+# reg.exe delete "HKLM\Software\Microsoft\Command Processor" /v "AutoRun" /f
+# reg.exe query  "HKLM\Software\Microsoft\Command Processor" /v "AutoRun"
+
+# User.
+# reg.exe query  "HKCU\Software\Microsoft\Command Processor" /v "AutoRun"
+# reg.exe delete "HKCU\Software\Microsoft\Command Processor" /v "AutoRun" /f
+# reg.exe query  "HKCU\Software\Microsoft\Command Processor" /v "AutoRun"
 
 ################################################################################
 #                                                                              #

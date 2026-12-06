@@ -30,27 +30,45 @@
 
 ################################################################################
 #                                                                              #
-#                               INSTALLATION                                   #
+#                               LINUX INSTALLATION                             #
 #                                                                              #
 ################################################################################
 
 # Linux Command Line.
 # cd /tmp
 # curl --remote-name --silent https://raw.githubusercontent.com/delta-software-labs/config/main/pwsh/profile.ps1
-# mkdir --parents $HOME/.config/powershell
-# cp profile.ps1 $HOME/.config/powershell
-# cp profile.ps1 /opt/microsoft/powershell/7
+
+# System-wide, requires root privileges.
+# mkdir --parents     /opt/microsoft/powershell/7
+# cp /tmp/profile.ps1 /opt/microsoft/powershell/7
+
+# User.
+# mkdir --parents     $HOME/.config/powershell
+# cp /tmp/profile.ps1 $HOME/.config/powershell
+
+################################################################################
+#                                                                              #
+#                               WINDOWS INSTALLATION                           #
+#                                                                              #
+################################################################################
 
 # Windows Command Prompt.
 # cd "%Temp%"
 # curl.exe --remote-name --silent https://raw.githubusercontent.com/delta-software-labs/config/main/pwsh/profile.ps1
+
+# System-wide, requires administrative privileges.
+# if not exist "%SystemRoot%\System32\WindowsPowerShell\v1.0" mkdir "%SystemRoot%\System32\WindowsPowerShell\v1.0"
+# if not exist "%ProgramFiles%\PowerShell\7"                  mkdir "%ProgramFiles%\PowerShell\7"
+# Use find.exe to force CRLF line endings.
+# type "%Temp%\profile.ps1" | find.exe "" /v > "%SystemRoot%\System32\WindowsPowerShell\v1.0\profile.ps1"
+# type "%Temp%\profile.ps1" | find.exe "" /v > "%ProgramFiles%\PowerShell\7\profile.ps1"
+
+# User.
 # if not exist "%UserProfile%\Documents\WindowsPowerShell" mkdir "%UserProfile%\Documents\WindowsPowerShell"
 # if not exist "%UserProfile%\Documents\PowerShell"        mkdir "%UserProfile%\Documents\PowerShell"
 # Use find.exe to force CRLF line endings.
-# type profile.ps1 | find.exe "" /v > "%UserProfile%\Documents\WindowsPowerShell\profile.ps1"
-# type profile.ps1 | find.exe "" /v > "%UserProfile%\Documents\PowerShell\profile.ps1"
-# type profile.ps1 | find.exe "" /v > "%SystemRoot%\System32\WindowsPowerShell\v1.0\profile.ps1"
-# type profile.ps1 | find.exe "" /v > "%ProgramFiles%\PowerShell\7\profile.ps1"
+# type "%Temp%\profile.ps1" | find.exe "" /v > "%UserProfile%\Documents\WindowsPowerShell\profile.ps1"
+# type "%Temp%\profile.ps1" | find.exe "" /v > "%UserProfile%\Documents\PowerShell\profile.ps1"
 
 ################################################################################
 #                                                                              #
@@ -58,7 +76,7 @@
 #                                                                              #
 ################################################################################
 
-# PowerShell session.
+# PowerShell session with administrative/root privileges.
 # Remove-Item -ErrorAction SilentlyContinue -Force -Path $Profile.AllUsersAllHosts -Verbose
 # Remove-Item -ErrorAction SilentlyContinue -Force -Path $Profile.AllUsersCurrentHost -Verbose
 # Remove-Item -ErrorAction SilentlyContinue -Force -Path $Profile.CurrentUserAllHosts -Verbose
@@ -79,8 +97,8 @@
 # Parameters:   None.
 # Remarks:      Use one of the following commands to show the definition
 #               of the built-in default PowerShell Prompt function.
-#               Get-Content -Path Function:\Prompt
-#               (Get-Item Function:Prompt).ScriptBlock
+#               powershell.exe -NoProfile Get-Content -Path Function:\Prompt
+#               powershell.exe -NoProfile (Get-Item -Path Function:Prompt).ScriptBlock
 # Remarks:      See https://docs.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_prompts
 # Remarks:      C:\Windows\System32\cmd.exe opens a 64-bit Command Prompt inside 64-bit Windows.
 #               C:\Windows\SysWOW64\cmd.exe opens a 32-bit Command Prompt inside 64-bit Windows.

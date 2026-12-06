@@ -181,7 +181,7 @@ set "Privileges=$E[1;31m[ADM]$S"
 :: Set greater-than sign to bright white.
 REM set "Prompt=%Bitness%$E[1;37m$D$S$T$H$H$H$S$E[1;31m%UserName%@%ComputerName%$S$E[1;36m$P$E[1;37m$G$E[1;0m$S"
 REM set "Prompt=%Privileges%%Bitness%%DateTime%$E[1;32m%UserName%@%ComputerName%$S$E[1;36m$P$E[1;37m$G$E[1;0m$S"
-set "Prompt=%Bitness%%DateTime%$E[1;32m%UserName%@%ComputerName%$S%Privileges%$E[1;36m$P$E[1;37m$G$E[1;0m$S"
+set "Prompt=%Bitness%%DateTime%$E[1;31m%UserName%@%ComputerName%$S%Privileges%$E[1;36m$P$E[1;37m$G$E[1;0m$S"
 
 :: Check for system privileges.
 call :Win.Privileges.System
@@ -196,7 +196,7 @@ set "Privileges=$E[1;31m[SYS]$S"
 :: Set greater-than sign to bright white.
 REM set "Prompt=SYS$S%Bitness%$E[1;37m$D$S$T$H$H$H$S$E[1;31m%UserName%@%ComputerName%$S$E[1;36m$P$E[1;37m$G$E[1;0m$S"
 REM set "Prompt=%Privileges%%Bitness%%DateTime%$E[1;32m%UserName%@%ComputerName%$S$E[1;36m$P$E[1;37m$G$E[1;0m$S"
-set "Prompt=%Bitness%%DateTime%$E[1;32m%UserName%@%ComputerName%$S%Privileges%$E[1;36m$P$E[1;37m$G$E[1;0m$S"
+set "Prompt=%Bitness%%DateTime%$E[1;31m%UserName%@%ComputerName%$S%Privileges%$E[1;36m$P$E[1;37m$G$E[1;0m$S"
 
 :: Check for trusted installer privileges.
 call :Win.Privileges.TrustedInstaller
@@ -211,12 +211,15 @@ set "Privileges=$E[1;31m[TI]$S"
 :: Set greater-than sign to bright white.
 REM set "Prompt=TI$S%Bitness%$E[1;37m$D$S$T$H$H$H$S$E[1;31m%UserName%@%ComputerName%$S$E[1;36m$P$E[1;37m$G$E[1;0m$S"
 REM set "Prompt=%Privileges%%Bitness%%DateTime%$E[1;32m%UserName%@%ComputerName%$S$E[1;36m$P$E[1;37m$G$E[1;0m$S"
-set "Prompt=%Bitness%%DateTime%$E[1;32m%UserName%@%ComputerName%$S%Privileges%$E[1;36m$P$E[1;37m$G$E[1;0m$S"
+set "Prompt=%Bitness%%DateTime%$E[1;31m%UserName%@%ComputerName%$S%Privileges%$E[1;36m$P$E[1;37m$G$E[1;0m$S"
 
 :: Undefine temporary variables, to not make it show up in environment variables.
+set "Administrator="
 set "Bitness="
 set "DateTime="
 set "Privileges="
+REM set "System="
+REM set "TrustedInstaller="
 
 :: Change to home directory.
 cd %UserProfile%
@@ -229,13 +232,13 @@ goto :eof
 ::                                                                            ::
 ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
 
-:: Function:    Get the file name with extension from the specified string.
-:: Parameters:  The 1st parameter contains the string.
-:: Remarks:     %~nx1 expands the %1 parameter to a file name and extension.
-:: Returns:     The FileName variable.
-:Dir.FileName
-  set "FileName=%~nx1"
-goto :eof
+REM :: Function:    Get the file name with extension from the specified string.
+REM :: Parameters:  The 1st parameter contains the string.
+REM :: Remarks:     %~nx1 expands the %1 parameter to a file name and extension.
+REM :: Returns:     The FileName variable.
+REM :Dir.FileName
+REM   set "FileName=%~nx1"
+REM goto :eof
 
 :: Function:    Get the user name.
 :: Parameters:  None.
@@ -259,26 +262,26 @@ goto :eof
   for /f "tokens=1 delims=\" %%a in ("%UserName%") do @set "UserName=%%a"
 goto :eof
 
-:: Function:    Get current user name (with dot separated computer/domain suffix).
-:: Parameters:  None.
-:: Returns:     The Profile variable.
-:Env.Users.Profile
-  setlocal
-  :: Get current user name (with dot separated computer/domain suffixes).
-  call :Dir.FileName "%UserProfile%"
-  endlocal & set "Profile=%FileName%"
-goto :eof
+REM :: Function:    Get current user name (with dot separated computer/domain suffix).
+REM :: Parameters:  None.
+REM :: Returns:     The Profile variable.
+REM :Env.Users.Profile
+REM   setlocal
+REM   :: Get current user name (with dot separated computer/domain suffixes).
+REM   call :Dir.FileName "%UserProfile%"
+REM   endlocal & set "Profile=%FileName%"
+REM goto :eof
 
-:: Function:    Get current 8.3 user name (with dot separated computer/domain suffix).
-:: Parameters:  None.
-:: Returns:     The ShortProfile variable.
-:Env.Users.ShortProfile
-  setlocal
-  :: Get current 8.3 user name (with dot separated computer/domain suffixes).
-  for %%a in ("%UserProfile%") do @set "ShortProfile=%%~sa"
-  call :Dir.FileName "%ShortProfile%"
-  endlocal & set "ShortProfile=%FileName%"
-goto :eof
+REM :: Function:    Get current 8.3 user name (with dot separated computer/domain suffix).
+REM :: Parameters:  None.
+REM :: Returns:     The ShortProfile variable.
+REM :Env.Users.ShortProfile
+REM   setlocal
+REM   :: Get current 8.3 user name (with dot separated computer/domain suffixes).
+REM   for %%a in ("%UserProfile%") do @set "ShortProfile=%%~sa"
+REM   call :Dir.FileName "%ShortProfile%"
+REM   endlocal & set "ShortProfile=%FileName%"
+REM goto :eof
 
 REM :: Function:    Check for built-in Administrator.
 REM :: Parameters:  None.

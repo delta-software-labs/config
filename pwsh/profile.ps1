@@ -54,6 +54,23 @@
 
 ################################################################################
 #                                                                              #
+#                               UNINSTALLATION                                 #
+#                                                                              #
+################################################################################
+
+# PowerShell session.
+# Remove-Item -ErrorAction SilentlyContinue -Force -Path $Profile.AllUsersAllHosts -Verbose
+# Remove-Item -ErrorAction SilentlyContinue -Force -Path $Profile.AllUsersCurrentHost -Verbose
+# Remove-Item -ErrorAction SilentlyContinue -Force -Path $Profile.CurrentUserAllHosts -Verbose
+# Remove-Item -ErrorAction SilentlyContinue -Force -Path $Profile.CurrentUserCurrentHost -Verbose
+
+# Test-Path -Path $Profile.AllUsersAllHosts
+# Test-Path -Path $Profile.AllUsersCurrentHost
+# Test-Path -Path $Profile.CurrentUserAllHosts
+# Test-Path -Path $Profile.CurrentUserCurrentHost
+
+################################################################################
+#                                                                              #
 #                               CUSTOM PROMPT FUNCTION                         #
 #                                                                              #
 ################################################################################
@@ -307,6 +324,7 @@ function Invoke-ElevatedCommand {
         [Parameter(Mandatory = $True)] $Params,
         [Parameter(Mandatory = $False)] $Privilege = "Administrator")
 
+    if (-not $IsWindows) { return }
     if (-not (Test-AdministrativePrivileges)) {
         Write-Host -ForegroundColor Yellow "You do not have administrative privileges."
         return
@@ -363,6 +381,7 @@ function Start-ElevatedCommand {
         [Parameter(Mandatory = $False)] $Privilege = "Administrator"
     )
 
+    if (-not $IsWindows) { return }
     $Commands = @("cmd.exe", "explorer.exe", "regedit.exe", "wt.exe")
     $Privileges = @("Administrator", "System", "TrustedInstaller")
 
@@ -432,11 +451,13 @@ function Invoke-TrustedInstaller {
     param([Parameter(Mandatory = $True)] $Command,
         [Parameter(Mandatory = $True)] $Params,
         [Parameter(Mandatory = $False)] $Window = "Hide")
+    if (-not $IsWindows) { return }
     Invoke-ElevatedCommand $Command $Params TrustedInstaller
 }
 
 function Open-TrustedInstaller {
     param([Parameter(Mandatory = $False)] $Command = "cmd.exe")
+    if (-not $IsWindows) { return }
     Start-ElevatedCommand -Command $Command -Privilege TrustedInstaller
 }
 
@@ -444,6 +465,7 @@ function Open-TrustedInstaller {
 # Parameters:   None.
 # Returns:      True or false.
 function Test-AdministrativePrivileges {
+    if (-not $IsWindows) { return }
     $Identity = [System.Security.Principal.WindowsIdentity]::GetCurrent()
     $Principal = [System.Security.Principal.WindowsPrincipal] $Identity
     $Principal.IsInRole([System.Security.Principal.WindowsBuiltInRole]::Administrator)
@@ -460,6 +482,7 @@ function Test-AdministrativePrivileges {
 # Returns:      The privilege level.
 #               Standard, Administrator, System, or TrustedInstaller.
 function Test-Privileges {
+    if (-not $IsWindows) { return }
     $Groups = whoami.exe /groups
     if ($Groups -match "TrustedInstaller") { return "TrustedInstaller" }
     if ($Groups -match "System")           { return "System" }
@@ -471,6 +494,7 @@ function Test-Privileges {
 # Parameters:   None.
 # Returns:      True or false.
 function Test-RootPrivileges {
+    if (-not $IsLinux) { return }
     "$(id -u)" -eq 0
 }
 
@@ -478,6 +502,7 @@ function Test-RootPrivileges {
 # Parameters:   None.
 # Returns:      True or false.
 function Test-SystemPrivileges {
+    if (-not $IsWindows) { return }
     $Identity = [System.Security.Principal.WindowsIdentity]::GetCurrent()
     $Identity.IsSystem
 }
@@ -486,6 +511,7 @@ function Test-SystemPrivileges {
 # Parameters:   None.
 # Returns:      True or false.
 function Test-TrustedInstallerPrivileges {
+    if (-not $IsWindows) { return }
     $Identity = [System.Security.Principal.WindowsIdentity]::GetCurrent()
     $Groups = whoami.exe /groups
     ($Identity.IsSystem) -and ($Groups -match "TrustedInstaller")
@@ -493,13 +519,14 @@ function Test-TrustedInstallerPrivileges {
 
 ################################################################################
 #                                                                              #
-#                               SECURITY                                       #
+#                               WINDOWS SECURITY                               #
 #                                                                              #
 ################################################################################
 
 # Remarks:      Disabling Virtualization-based Security (VBS), will automatically disable Credential Guard and other features that rely on VBS.
 # Remarks:      See https://learn.microsoft.com/en-us/windows/security/identity-protection/credential-guard/configure
 function Disable-VirtualizationBasedSecurity {
+    if (-not $IsWindows) { return }
     if (-not (Test-AdministrativePrivileges)) {
         Write-Host -ForegroundColor Yellow "You do not have administrative privileges."
         return
@@ -556,6 +583,7 @@ function Disable-VirtualizationBasedSecurity {
 
 # Remarks:      See https://learn.microsoft.com/en-us/windows/security/identity-protection/credential-guard/configure
 function Enable-VirtualizationBasedSecurity {
+    if (-not $IsWindows) { return }
     if (-not (Test-AdministrativePrivileges)) {
         Write-Host -ForegroundColor Yellow "You do not have administrative privileges."
         return
@@ -586,6 +614,7 @@ function Enable-VirtualizationBasedSecurity {
 }
 
 function Show-VirtualizationBasedSecurity {
+    if (-not $IsWindows) { return }
     if ([System.Environment]::OSVersion.Version -ge [System.Version] "10.0.26100") {
         # Windows 11 24H2 or later.
         if (Test-AdministrativePrivileges) {

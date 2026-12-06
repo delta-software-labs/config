@@ -139,7 +139,7 @@ REM if /i "%PROCESSOR_ARCHITECTURE%" == "AMD64"                                 
 
 :: In Windows Terminal the value of the %UserName% environment variable can erroneously
 :: be SYSTEM instead of Administrator when elevating to administrator privileges.
-call :Env.Get.UserName
+call :Env.UserName
 REM :: Use %UserProfile% (C:\Users\Administrator) to fix %UserName% variable.
 REM :: Note: %variable:*\=% removes everything up to and including the first backslash.
 REM set "UserName=%UserProfile%"
@@ -245,7 +245,7 @@ goto :eof
 ::              Use %AppData% (C:\Users\<User>\AppData\Roaming) instead.
 :: Remarks:     Windows XP does not have an %AppData% environment variable.
 :: Returns:     The UserName variable.
-:Env.Get.UserName
+:Env.UserName
   :: Microsoft Windows XP 32-bit (RTM/SP1/SP2/SP3).
   ver | findstr.exe /ric:"5.1.2600" > nul && goto :eof
   :: Microsoft Windows XP 64-bit (AMD64/EM64T).
@@ -256,7 +256,7 @@ goto :eof
   :: Remove everything up to and including the first backslash.
   set "UserName=%UserName:*\=%"
   :: Remove everything after and including the first backslash.
-  for /f "tokens=1 delims=\" %a in ("%UserName%") do @set "UserName=%a"
+  for /f "tokens=1 delims=\" %%a in ("%UserName%") do @set "UserName=%%a"
 goto :eof
 
 :: Function:    Get current user name (with dot separated computer/domain suffix).

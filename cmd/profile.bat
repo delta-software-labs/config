@@ -21,8 +21,8 @@
 
 :: Windows Command Prompt with administrative privileges.
 :: cd %SystemRoot%
-:: curl.exe --remote-name --silent https://raw.githubusercontent.com/delta-software-labs/config/main/cmd/profile.bat
 :: curl.exe --remote-name --silent https://raw.githubusercontent.com/delta-software-labs/config/main/cmd/macros.txt
+:: curl.exe --remote-name --silent https://raw.githubusercontent.com/delta-software-labs/config/main/cmd/profile.bat
 
 :: System-wide, requires administrative privileges.
 :: reg.exe query "HKLM\Software\Microsoft\Command Processor" /v "AutoRun"
@@ -139,31 +139,84 @@ REM if /i "%PROCESSOR_ARCHITECTURE%" == "AMD64"                                 
 
 :: In Windows Terminal the value of the %UserName% environment variable can erroneously
 :: be SYSTEM instead of Administrator when elevating to administrator privileges.
-:: Use %UserProfile% (C:\Users\Administrator) to fix %UserName% variable.
-:: Note: %variable:*\=% removes everything up to and including the first backslash.
-set "UserName=%UserProfile%"
-set "UserName=%UserName:*\=%"
-set "UserName=%UserName:*\=%"
+call :Env.Get.UserName
+REM :: Use %UserProfile% (C:\Users\Administrator) to fix %UserName% variable.
+REM :: Note: %variable:*\=% removes everything up to and including the first backslash.
+REM set "UserName=%UserProfile%"
+REM set "UserName=%UserName:*\=%"
+REM set "UserName=%UserName:*\=%"
 
+:: Set color to bright white.
 :: Use 3 times $H (backspace, erase previous character), to remove milliseconds from $T (current time).
+set "DateTime=$E[1;37m$D$S$T$H$H$H$S"
+
+:: Set color to bright green.
+set "Privileges=$E[1;32m[STD]$S"
 
 :: Set prompt to date, time, user name and computer name with current drive and path.
-:: Set prompt colors to bright white, bright green, bright blue and bright white.
-set "Prompt=%Bitness%$E[1;37m$D$S$T$H$H$H$S$E[1;32m%UserName%@%ComputerName%$S$E[1;36m$P$E[1;37m$G$E[1;0m$S"
+:: Set user name and computer name to bright green.
+:: Set current drive and path to bright blue.
+:: Set greater-than sign to bright white.
+REM set "Prompt=%Bitness%$E[1;37m$D$S$T$H$H$H$S$E[1;32m%UserName%@%ComputerName%$S$E[1;36m$P$E[1;37m$G$E[1;0m$S"
+REM set "Prompt=%Privileges%%Bitness%%DateTime%$E[1;32m%UserName%@%ComputerName%$S$E[1;36m$P$E[1;37m$G$E[1;0m$S"
+set "Prompt=%Bitness%%DateTime%$E[1;32m%UserName%@%ComputerName%$S%Privileges%$E[1;36m$P$E[1;37m$G$E[1;0m$S"
 
 :: Check for administrative privileges.
 call :Win.Privileges.Administrator
 if not defined Administrator goto :eof
 
-:: Check for built-in Administrator.
-call :Win.Administrator.Builtin
-:: Set prompt colors to bright white, bright red, bright blue and bright white.
-if     defined Builtin set "Prompt=%Bitness%$E[1;37m$D$S$T$H$H$H$S$E[1;31m%UserName%@%ComputerName%$S$E[1;36m$P$E[1;37m$G$E[1;0m$S"
-:: Set prompt colors to bright white, bright magenta, bright blue and bright white.
-if not defined Builtin set "Prompt=%Bitness%$E[1;37m$D$S$T$H$H$H$S$E[1;35m%UserName%@%ComputerName%$S$E[1;36m$P$E[1;37m$G$E[1;0m$S"
+REM :: Check for built-in Administrator.
+REM call :Win.Administrator.Builtin
+REM :: Set prompt colors to bright white, bright red, bright blue and bright white.
+REM if     defined Builtin set "Prompt=%Bitness%$E[1;37m$D$S$T$H$H$H$S$E[1;31m%UserName%@%ComputerName%$S$E[1;36m$P$E[1;37m$G$E[1;0m$S"
+REM :: Set prompt colors to bright white, bright magenta, bright blue and bright white.
+REM if not defined Builtin set "Prompt=%Bitness%$E[1;37m$D$S$T$H$H$H$S$E[1;35m%UserName%@%ComputerName%$S$E[1;36m$P$E[1;37m$G$E[1;0m$S"
 
-:: Undefine %Bitness% variable, to not make it show up in environment variables.
+:: Set color to bright red.
+set "Privileges=$E[1;31m[ADM]$S"
+
+:: Set prompt to date, time, user name and computer name with current drive and path.
+:: Set user name and computer name to bright red.
+:: Set current drive and path to bright blue.
+:: Set greater-than sign to bright white.
+REM set "Prompt=%Bitness%$E[1;37m$D$S$T$H$H$H$S$E[1;31m%UserName%@%ComputerName%$S$E[1;36m$P$E[1;37m$G$E[1;0m$S"
+REM set "Prompt=%Privileges%%Bitness%%DateTime%$E[1;32m%UserName%@%ComputerName%$S$E[1;36m$P$E[1;37m$G$E[1;0m$S"
+set "Prompt=%Bitness%%DateTime%$E[1;32m%UserName%@%ComputerName%$S%Privileges%$E[1;36m$P$E[1;37m$G$E[1;0m$S"
+
+:: Check for system privileges.
+call :Win.Privileges.System
+if not defined System goto :eof
+
+:: Set color to bright red.
+set "Privileges=$E[1;31m[SYS]$S"
+
+:: Set prompt to date, time, user name and computer name with current drive and path.
+:: Set user name and computer name to bright red.
+:: Set current drive and path to bright blue.
+:: Set greater-than sign to bright white.
+REM set "Prompt=SYS$S%Bitness%$E[1;37m$D$S$T$H$H$H$S$E[1;31m%UserName%@%ComputerName%$S$E[1;36m$P$E[1;37m$G$E[1;0m$S"
+REM set "Prompt=%Privileges%%Bitness%%DateTime%$E[1;32m%UserName%@%ComputerName%$S$E[1;36m$P$E[1;37m$G$E[1;0m$S"
+set "Prompt=%Bitness%%DateTime%$E[1;32m%UserName%@%ComputerName%$S%Privileges%$E[1;36m$P$E[1;37m$G$E[1;0m$S"
+
+:: Check for trusted installer privileges.
+call :Win.Privileges.TrustedInstaller
+if not defined TrustedInstaller goto :eof
+
+:: Set color to bright red.
+set "Privileges=$E[1;31m[TI]$S"
+
+:: Set prompt to date, time, user name and computer name with current drive and path.
+:: Set user name and computer name to bright red.
+:: Set current drive and path to bright blue.
+:: Set greater-than sign to bright white.
+REM set "Prompt=TI$S%Bitness%$E[1;37m$D$S$T$H$H$H$S$E[1;31m%UserName%@%ComputerName%$S$E[1;36m$P$E[1;37m$G$E[1;0m$S"
+REM set "Prompt=%Privileges%%Bitness%%DateTime%$E[1;32m%UserName%@%ComputerName%$S$E[1;36m$P$E[1;37m$G$E[1;0m$S"
+set "Prompt=%Bitness%%DateTime%$E[1;32m%UserName%@%ComputerName%$S%Privileges%$E[1;36m$P$E[1;37m$G$E[1;0m$S"
+
+:: Undefine temporary variables, to not make it show up in environment variables.
 set "Bitness="
+set "DateTime="
+set "Privileges="
 
 :: Change to home directory.
 cd %UserProfile%
@@ -182,6 +235,28 @@ goto :eof
 :: Returns:     The FileName variable.
 :Dir.FileName
   set "FileName=%~nx1"
+goto :eof
+
+:: Function:    Get the user name.
+:: Parameters:  None.
+:: Remarks:     In Windows Terminal the value of the %UserName% environment
+::              variable can erroneously be SYSTEM instead of Administrator
+::              when elevating to administrator privileges.
+::              Use %AppData% (C:\Users\<User>\AppData\Roaming) instead.
+:: Remarks:     Windows XP does not have an %AppData% environment variable.
+:: Returns:     The UserName variable.
+:Env.Get.UserName
+  :: Microsoft Windows XP 32-bit (RTM/SP1/SP2/SP3).
+  ver | findstr.exe /ric:"5.1.2600" > nul && goto :eof
+  :: Microsoft Windows XP 64-bit (AMD64/EM64T).
+  ver | findstr.exe /ric:"5.2.3790" > nul && goto :eof
+  set "UserName=%AppData%"
+  :: Remove everything up to and including the first backslash.
+  set "UserName=%UserName:*\=%"
+  :: Remove everything up to and including the first backslash.
+  set "UserName=%UserName:*\=%"
+  :: Remove everything after and including the first backslash.
+  for /f "tokens=1 delims=\" %a in ("%UserName%") do @set "UserName=%a"
 goto :eof
 
 :: Function:    Get current user name (with dot separated computer/domain suffix).
@@ -205,22 +280,22 @@ goto :eof
   endlocal & set "ShortProfile=%FileName%"
 goto :eof
 
-:: Function:    Check for built-in Administrator.
-:: Parameters:  None.
-:: Returns:     The Built-in variable.
-:Win.Administrator.Builtin
-  set "Builtin="
-  setlocal
-  :: Get current user name (with dot separated computer/domain suffix).
-  call :Env.Users.Profile
-  :: Get current 8.3 user name (with dot separated computer/domain suffix).
-  call :Env.Users.ShortProfile
-  :: Test if SID matches "S-1-5-21-\d+-\d+-\d+-500" pattern.
-  set "Key=HKLM\SYSTEM\CurrentControlSet\Control\hivelist"
-  reg.exe query "%Key%" | findstr.exe /ric:"^.*\\REGISTRY\\USER\\S-1-5-21-[0-9]*-[0-9]*-[0-9]*-500.*REG_SZ.*\\Device\\.*\\%Profile%\\NTUSER.DAT$" > nul && set "Builtin=True"
-  reg.exe query "%Key%" | findstr.exe /ric:"^.*\\REGISTRY\\USER\\S-1-5-21-[0-9]*-[0-9]*-[0-9]*-500.*REG_SZ.*\\Device\\.*\\%ShortProfile%\\NTUSER.DAT$" > nul && set "Builtin=True"
-  endlocal & set "Builtin=%Builtin%"
-goto :eof
+REM :: Function:    Check for built-in Administrator.
+REM :: Parameters:  None.
+REM :: Returns:     The Built-in variable.
+REM :Win.Administrator.Builtin
+REM   set "Builtin="
+REM   setlocal
+REM   :: Get current user name (with dot separated computer/domain suffix).
+REM   call :Env.Users.Profile
+REM   :: Get current 8.3 user name (with dot separated computer/domain suffix).
+REM   call :Env.Users.ShortProfile
+REM   :: Test if SID matches "S-1-5-21-\d+-\d+-\d+-500" pattern.
+REM   set "Key=HKLM\SYSTEM\CurrentControlSet\Control\hivelist"
+REM   reg.exe query "%Key%" | findstr.exe /ric:"^.*\\REGISTRY\\USER\\S-1-5-21-[0-9]*-[0-9]*-[0-9]*-500.*REG_SZ.*\\Device\\.*\\%Profile%\\NTUSER.DAT$" > nul && set "Builtin=True"
+REM   reg.exe query "%Key%" | findstr.exe /ric:"^.*\\REGISTRY\\USER\\S-1-5-21-[0-9]*-[0-9]*-[0-9]*-500.*REG_SZ.*\\Device\\.*\\%ShortProfile%\\NTUSER.DAT$" > nul && set "Builtin=True"
+REM   endlocal & set "Builtin=%Builtin%"
+REM goto :eof
 
 :: Function:    Check for administrative privileges.
 :: Parameters:  None.
@@ -232,5 +307,29 @@ goto :eof
   ver > nul
   :: Redirect error output to standard output, then pipe to findstr.exe command.
   sfc.exe 2>&1 | findstr.exe /ric:"\/.*S.*C.*A.*N.*N.*O.*W" > nul && set "Administrator=True"
+goto :eof
+
+:: Function:    Check for system privileges.
+:: Parameters:  None.
+:: Returns:     The System variable.
+:Win.Privileges.System
+  set "System="
+  echo %UserProfile% | findstr.exe /ric:"systemprofile" > nul && set "System=True"
+  REM whoami.exe /groups | findstr.exe /ric:"System Mandatory Level" > nul && set "System=True"
+goto :eof
+
+:: Function:    Check for trusted installer privileges.
+:: Parameters:  None.
+:: Remarks:     Windows XP does not have a trusted installer account.
+::              Windows XP does not have a whoami.exe command.
+:: Returns:     The TrustedInstaller variable.
+:Win.Privileges.TrustedInstaller
+  set "TrustedInstaller="
+  :: Microsoft Windows XP 32-bit (RTM/SP1/SP2/SP3).
+  ver | findstr.exe /ric:"5.1.2600" > nul && goto :eof
+  :: Microsoft Windows XP 64-bit (AMD64/EM64T).
+  ver | findstr.exe /ric:"5.2.3790" > nul && goto :eof
+  whoami.exe /groups | findstr.exe /ric:"S-1-5-80-956008885-3418522649-1831038044-1853292631-2271478464" > nul && set "TrustedInstaller=True"
+  REM whoami.exe /groups | findstr.exe /ric:"TrustedInstaller" > nul && set "TrustedInstaller=True"
 goto :eof
 

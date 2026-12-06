@@ -184,6 +184,25 @@ Toggle-Desktop           = powershell.exe -Command "& { (New-Object -ComObject S
 
 ################################################################################
 #                                                                              #
+#                               POWERSHELL PROFILE                             #
+#                                                                              #
+################################################################################
+
+Invoke-ElevatedCommand              = powershell.exe -ExecutionPolicy Bypass -Command "Invoke-ElevatedCommand $*"
+Invoke-TrustedInstaller             = powershell.exe -ExecutionPolicy Bypass -Command "Invoke-TrustedInstaller $*"
+Open-TrustedInstaller               = powershell.exe -ExecutionPolicy Bypass -Command "Open-TrustedInstaller $*"
+Start-ElevatedCommand               = powershell.exe -ExecutionPolicy Bypass -Command "Start-ElevatedCommand $*"
+Test-AdministrativePrivileges       = powershell.exe -ExecutionPolicy Bypass -Command "Test-AdministrativePrivileges"
+Test-Privileges                     = powershell.exe -ExecutionPolicy Bypass -Command "Test-Privileges"
+Test-SystemPrivileges               = powershell.exe -ExecutionPolicy Bypass -Command "Test-SystemPrivileges"
+Test-TrustedInstallerPrivileges     = powershell.exe -ExecutionPolicy Bypass -Command "Test-TrustedInstallerPrivileges"
+
+Disable-VirtualizationBasedSecurity = powershell.exe -ExecutionPolicy Bypass -Command "Disable-VirtualizationBasedSecurity"
+Enable-VirtualizationBasedSecurity  = powershell.exe -ExecutionPolicy Bypass -Command "Enable-VirtualizationBasedSecurity"
+Show-VirtualizationBasedSecurity    = powershell.exe -ExecutionPolicy Bypass -Command "Show-VirtualizationBasedSecurity"
+
+################################################################################
+#                                                                              #
 #                               WINDOWS                                        #
 #                                                                              #
 ################################################################################

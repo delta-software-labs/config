@@ -6,10 +6,12 @@
 ::                                                                            ::
 ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
 
-:: Command Prompt profile for customized prompt.
+:: Delta Software Labs, 2026-12-06, v0.0.1
 
-:: Requires Windows 10 version 1909 or later that supports ANSI color codes natively.
-:: See https://github.com/adoxa/ansicon for prior Windows versions.
+:: Command Prompt profile for a customized prompt.
+
+:: Requires Windows 10 version 1909 or later that supports ANSI color codes
+:: natively. See https://github.com/adoxa/ansicon for prior Windows versions.
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
 ::                                                                            ::
@@ -18,8 +20,8 @@
 ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
 
 :: cd %SystemRoot%
-:: curl.exe --remote-name --silent https://raw.githubusercontent.com/delta-software-labs/config/refs/heads/main/cmd/profile.bat
-:: curl.exe --remote-name --silent https://raw.githubusercontent.com/delta-software-labs/config/refs/heads/main/cmd/macros.txt
+:: curl.exe --remote-name --silent https://raw.githubusercontent.com/delta-software-labs/config/main/cmd/profile.bat
+:: curl.exe --remote-name --silent https://raw.githubusercontent.com/delta-software-labs/config/main/cmd/macros.txt
 :: reg.exe query "HKLM\Software\Microsoft\Command Processor" /v "AutoRun"
 :: reg.exe add   "HKLM\Software\Microsoft\Command Processor" /v "AutoRun" /t REG_SZ /d "if exist %SystemRoot%\profile.bat %SystemRoot%\profile.bat"
 :: reg.exe query "HKLM\Software\Microsoft\Command Processor" /v "AutoRun"

@@ -4,6 +4,8 @@
 #                                                                              #
 ################################################################################
 
+# Delta Software Labs, 2026-12-06, v0.0.1
+
 # DosKey macro file.
 
 # The macros do not work in a batch file.
@@ -18,8 +20,11 @@
 ################################################################################
 
 # cd %SystemRoot%
-# curl.exe --remote-name --silent https://raw.githubusercontent.com/delta-software-labs/config/refs/heads/main/cmd/profile.bat
-# curl.exe --remote-name --silent https://raw.githubusercontent.com/delta-software-labs/config/refs/heads/main/cmd/macros.txt
+# curl.exe --remote-name --silent https://raw.githubusercontent.com/delta-software-labs/config/main/cmd/profile.bat
+# curl.exe --remote-name --silent https://raw.githubusercontent.com/delta-software-labs/config/main/cmd/macros.txt
+# reg.exe query "HKCU\Software\Microsoft\Command Processor" /v "AutoRun"
+# reg.exe add   "HKCU\Software\Microsoft\Command Processor" /v "AutoRun" /t REG_SZ /d "if exist %SystemRoot%\profile.bat %SystemRoot%\profile.bat"
+# reg.exe query "HKCU\Software\Microsoft\Command Processor" /v "AutoRun"
 # reg.exe query "HKLM\Software\Microsoft\Command Processor" /v "AutoRun"
 # reg.exe add   "HKLM\Software\Microsoft\Command Processor" /v "AutoRun" /t REG_SZ /d "if exist %SystemRoot%\profile.bat %SystemRoot%\profile.bat"
 # reg.exe query "HKLM\Software\Microsoft\Command Processor" /v "AutoRun"

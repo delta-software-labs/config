@@ -4,7 +4,7 @@
 #                                                                              #
 ################################################################################
 
-# Delta Software Labs, 2026-12-06, v0.0.1
+# Delta Software Labs, 2026-12-07, v0.0.2
 
 # PowerShell profile for a customized prompt.
 # See https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_profiles
@@ -348,11 +348,15 @@ function Invoke-ElevatedCommand {
         return
     }
 
-    $CLRVersion = [String] $PSVersionTable.CLRVersion
-    if ($CLRVersion -lt 4.0) {
-        $Version = [Version]::New($PSVersionTable.PSVersion.Major, $PSVersionTable.PSVersion.Minor)
-        Write-Host -ForegroundColor Yellow "PowerShell $Version is configured to use CLR $CLRVersion."
-        Write-Host -ForegroundColor Yellow "CLR 4.0 or later is required."
+    if ($PSVersionTable.PSEdition -eq "Desktop") {
+        # Desktop edition.
+        $CLRVersion = [String] $PSVersionTable.CLRVersion
+        if ($CLRVersion -lt 4.0) {
+            $Version = [Version]::New($PSVersionTable.PSVersion.Major, $PSVersionTable.PSVersion.Minor)
+            Write-Host -ForegroundColor Yellow "PowerShell $Version is configured to use CLR $CLRVersion."
+            Write-Host -ForegroundColor Yellow "CLR 4.0 or later is required."
+            return
+        }
     }
 
     Add-Type -TypeDefinition $ProcessClass
@@ -438,11 +442,14 @@ function Start-ElevatedCommand {
         return
     }
 
-    $CLRVersion = [String] $PSVersionTable.CLRVersion
-    if ($CLRVersion -lt 4.0) {
-        $Version = [Version]::New($PSVersionTable.PSVersion.Major, $PSVersionTable.PSVersion.Minor)
-        Write-Host -ForegroundColor Yellow "PowerShell $Version is configured to use CLR $CLRVersion."
-        Write-Host -ForegroundColor Yellow "CLR 4.0 or later is required."
+    if ($PSVersionTable.PSEdition -eq "Desktop") {
+        # Desktop edition.
+        $CLRVersion = [String] $PSVersionTable.CLRVersion
+        if ($CLRVersion -lt 4.0) {
+            $Version = [Version]::New($PSVersionTable.PSVersion.Major, $PSVersionTable.PSVersion.Minor)
+            Write-Host -ForegroundColor Yellow "PowerShell $Version is configured to use CLR $CLRVersion."
+            Write-Host -ForegroundColor Yellow "CLR 4.0 or later is required."
+        }
     }
 
     Add-Type -TypeDefinition $ProcessClass

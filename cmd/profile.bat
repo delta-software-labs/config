@@ -6,7 +6,7 @@
 ::                                                                            ::
 ::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::::
 
-:: Delta Software Labs, 2026-12-06, v0.0.1
+:: Delta Software Labs, 2026-12-07, v0.0.2
 
 :: Command Prompt profile for a customized prompt.
 
@@ -140,11 +140,6 @@ REM if /i "%PROCESSOR_ARCHITECTURE%" == "AMD64"                                 
 :: In Windows Terminal the value of the %UserName% environment variable can erroneously
 :: be SYSTEM instead of Administrator when elevating to administrator privileges.
 call :Env.UserName
-REM :: Use %UserProfile% (C:\Users\Administrator) to fix %UserName% variable.
-REM :: Note: %variable:*\=% removes everything up to and including the first backslash.
-REM set "UserName=%UserProfile%"
-REM set "UserName=%UserName:*\=%"
-REM set "UserName=%UserName:*\=%"
 
 :: Set color to bright white.
 :: Use 3 times $H (backspace, erase previous character), to remove milliseconds from $T (current time).
@@ -153,12 +148,10 @@ set "DateTime=$E[1;37m$D$S$T$H$H$H$S"
 :: Set color to bright green.
 set "Privileges=$E[1;32m[STD]$S"
 
-:: Set prompt to date, time, user name and computer name with current drive and path.
-:: Set user name and computer name to bright green.
-:: Set current drive and path to bright blue.
-:: Set greater-than sign to bright white.
-REM set "Prompt=%Bitness%$E[1;37m$D$S$T$H$H$H$S$E[1;32m%UserName%@%ComputerName%$S$E[1;36m$P$E[1;37m$G$E[1;0m$S"
-REM set "Prompt=%Privileges%%Bitness%%DateTime%$E[1;32m%UserName%@%ComputerName%$S$E[1;36m$P$E[1;37m$G$E[1;0m$S"
+:: Set prompt to date, time, user and computer name with current drive and path.
+:: Set user and computer name to bright green.
+:: Set current drive and path to ($P) bright blue.
+:: Set greater-than sign ($G) to bright white.
 set "Prompt=%Bitness%%DateTime%$E[1;32m%UserName%@%ComputerName%$S%Privileges%$E[1;36m$P$E[1;37m$G$E[1;0m$S"
 
 :: Check for administrative privileges.
@@ -175,12 +168,10 @@ REM if not defined Builtin set "Prompt=%Bitness%$E[1;37m$D$S$T$H$H$H$S$E[1;35m%U
 :: Set color to bright red.
 set "Privileges=$E[1;31m[ADM]$S"
 
-:: Set prompt to date, time, user name and computer name with current drive and path.
-:: Set user name and computer name to bright red.
-:: Set current drive and path to bright blue.
-:: Set greater-than sign to bright white.
-REM set "Prompt=%Bitness%$E[1;37m$D$S$T$H$H$H$S$E[1;31m%UserName%@%ComputerName%$S$E[1;36m$P$E[1;37m$G$E[1;0m$S"
-REM set "Prompt=%Privileges%%Bitness%%DateTime%$E[1;32m%UserName%@%ComputerName%$S$E[1;36m$P$E[1;37m$G$E[1;0m$S"
+:: Set prompt to date, time, user and computer name with current drive and path.
+:: Set user and computer name to bright red.
+:: Set current drive and path ($P) to bright blue.
+:: Set greater-than sign ($G) to bright white.
 set "Prompt=%Bitness%%DateTime%$E[1;31m%UserName%@%ComputerName%$S%Privileges%$E[1;36m$P$E[1;37m$G$E[1;0m$S"
 
 :: Check for system privileges.
@@ -190,12 +181,10 @@ if not defined System goto :eof
 :: Set color to bright red.
 set "Privileges=$E[1;31m[SYS]$S"
 
-:: Set prompt to date, time, user name and computer name with current drive and path.
-:: Set user name and computer name to bright red.
-:: Set current drive and path to bright blue.
-:: Set greater-than sign to bright white.
-REM set "Prompt=SYS$S%Bitness%$E[1;37m$D$S$T$H$H$H$S$E[1;31m%UserName%@%ComputerName%$S$E[1;36m$P$E[1;37m$G$E[1;0m$S"
-REM set "Prompt=%Privileges%%Bitness%%DateTime%$E[1;32m%UserName%@%ComputerName%$S$E[1;36m$P$E[1;37m$G$E[1;0m$S"
+:: Set prompt to date, time, user and computer name with current drive and path.
+:: Set user and computer name to bright red.
+:: Set current drive and path ($P) to bright blue.
+:: Set greater-than sign ($G) to bright white.
 set "Prompt=%Bitness%%DateTime%$E[1;31m%UserName%@%ComputerName%$S%Privileges%$E[1;36m$P$E[1;37m$G$E[1;0m$S"
 
 :: Check for trusted installer privileges.
@@ -205,12 +194,10 @@ if not defined TrustedInstaller goto :eof
 :: Set color to bright red.
 set "Privileges=$E[1;31m[TI]$S"
 
-:: Set prompt to date, time, user name and computer name with current drive and path.
-:: Set user name and computer name to bright red.
-:: Set current drive and path to bright blue.
-:: Set greater-than sign to bright white.
-REM set "Prompt=TI$S%Bitness%$E[1;37m$D$S$T$H$H$H$S$E[1;31m%UserName%@%ComputerName%$S$E[1;36m$P$E[1;37m$G$E[1;0m$S"
-REM set "Prompt=%Privileges%%Bitness%%DateTime%$E[1;32m%UserName%@%ComputerName%$S$E[1;36m$P$E[1;37m$G$E[1;0m$S"
+:: Set prompt to date, time, user and computer name with current drive and path.
+:: Set user and computer name to bright red.
+:: Set current drive and path ($P) to bright blue.
+:: Set greater-than sign ($G) to bright white.
 set "Prompt=%Bitness%%DateTime%$E[1;31m%UserName%@%ComputerName%$S%Privileges%$E[1;36m$P$E[1;37m$G$E[1;0m$S"
 
 :: Undefine temporary variables, to not make it show up in environment variables.
@@ -218,8 +205,8 @@ set "Administrator="
 set "Bitness="
 set "DateTime="
 set "Privileges="
-REM set "System="
-REM set "TrustedInstaller="
+set "System="
+set "TrustedInstaller="
 
 :: Change to home directory.
 cd %UserProfile%
